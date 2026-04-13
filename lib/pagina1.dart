@@ -54,3 +54,37 @@ class E1P6 extends StatelessWidget {
     );
   }
 }
+
+//Pregunta 7
+
+class E1P7 extends StatefulWidget {
+  const E1P7({super.key});
+  @override
+  State<E1P7> createState() => _E1P7State();
+}
+
+class _E1P7State extends State<E1P7> {
+  bool activo = true;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text("E1 - P7: UI Activo/Inactivo")),
+      body: Column(
+        children: [
+          const Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [Icon(Icons.home), Icon(Icons.settings)],
+          ),
+          const Spacer(),
+          Text(activo ? "Activo" : "Inactivo", style: const TextStyle(fontSize: 24)),
+          ElevatedButton(
+            onPressed: () => setState(() => activo = !activo),
+            child: const Text("Cambiar Estado"),
+          ),
+          const Spacer(),
+        ],
+      ),
+    );
+  }
+}
