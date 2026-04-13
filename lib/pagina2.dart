@@ -28,3 +28,32 @@ class E2P5 extends StatelessWidget {
     );
   }
 }
+
+// Pregunta 6
+class Usuario {
+  final String nombre;
+  final int edad;
+  Usuario({required this.nombre, required this.edad});
+}
+
+class E2P6 extends StatelessWidget {
+  const E2P6({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text("E2 - P6: Navegación")),
+      body: Center(
+        child: ElevatedButton(
+          onPressed: () {
+            Navigator.pushNamed(
+                context,
+                '/perfil',
+                arguments: Usuario(nombre: 'Enrique', edad: 22)
+            );
+          },
+          child: const Text("Ir a Perfil"),
+        ),
+      ),
+    );
+  }
+}
