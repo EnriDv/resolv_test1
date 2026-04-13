@@ -20,8 +20,13 @@ class E1P5 extends StatelessWidget {
       appBar: AppBar(title: const Text("E1 - P5: Autenticador")),
       body: Center(
         child: ElevatedButton(
-          onPressed: () => GoogleAuth().login("admin", "1234"),
-          child: const Text("Probar Login (Ver Consola)"),
+          onPressed: () {
+            GoogleAuth().login("admin", "1234");
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text("Conectando con Google...")),
+            );
+          },
+          child: const Text("Probar Login"),
         ),
       ),
     );
