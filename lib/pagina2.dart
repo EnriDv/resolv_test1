@@ -57,3 +57,30 @@ class E2P6 extends StatelessWidget {
     );
   }
 }
+
+// Pregunta 7
+class E2P7 extends StatelessWidget {
+  final String nombreProducto = "Teclado Mecánico";
+  final bool isOferta = true;
+
+  const E2P7({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text("Tienda")),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              nombreProducto,
+              style: const TextStyle(fontWeight: FontWeight.bold),
+            ),
+            isOferta ? const Icon(Icons.local_offer, color: Colors.red) : const SizedBox.shrink(),
+          ],
+        ),
+      ),
+    );
+  }
+}
