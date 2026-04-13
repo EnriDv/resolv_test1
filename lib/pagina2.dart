@@ -18,13 +18,44 @@ enum EstadoPedido {
   }
 }
 
-class E2P5 extends StatelessWidget {
+class E2P5 extends StatefulWidget {
   const E2P5({super.key});
+  @override
+  State<E2P5> createState() => _E2P5State();
+}
+
+class _E2P5State extends State<E2P5> {
+  EstadoPedido _estadoActual = EstadoPedido.pendiente;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text("E2 - P5: Enhanced Enum")),
-      body: Center(child: Text(EstadoPedido.enviado.descripcion())),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+                _estadoActual.descripcion(),
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)
+            ),
+            const SizedBox(height: 32),
+            Wrap(
+              spacing: 8.0,
+              children: EstadoPedido.values.map((estado) {
+                return ElevatedButton(
+                  onPressed: () {
+                    setState(() {
+                      _estadoActual = estado;
+                    });
+                  },
+                  child: Text(estado.name.toUpperCase()),
+                );
+              }).toList(),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
