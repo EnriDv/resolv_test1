@@ -28,3 +28,29 @@ class E1P5 extends StatelessWidget {
   }
 }
 
+//Pregunta 6
+Future<String> procesarPago(double monto, String moneda) async {
+  await Future.delayed(const Duration(seconds: 2));
+  return "Procesando $monto $moneda";
+}
+
+class E1P6 extends StatelessWidget {
+  const E1P6({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text("E1 - P6: Asincronía")),
+      body: Center(
+        child: ElevatedButton(
+          onPressed: () async {
+            String resultado = await procesarPago(150.5, "USD");
+            if(context.mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(resultado)));
+            }
+          },
+          child: const Text("Procesar Pago"),
+        ),
+      ),
+    );
+  }
+}
