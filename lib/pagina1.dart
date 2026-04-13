@@ -41,19 +41,41 @@ Future<String> procesarPago(double monto, String moneda) async {
 
 class E1P6 extends StatelessWidget {
   const E1P6({super.key});
+
   @override
   Widget build(BuildContext context) {
+    final double monto = 150.5;
+    final String moneda = "USD";
+
     return Scaffold(
       appBar: AppBar(title: const Text("E1 - P6: Asincronía")),
       body: Center(
-        child: ElevatedButton(
-          onPressed: () async {
-            String resultado = await procesarPago(150.5, "USD");
-            if(context.mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(resultado)));
-            }
-          },
-          child: const Text("Procesar Pago"),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+                "Monto a enviar: $monto",
+                style: const TextStyle(fontSize: 18)
+            ),
+            const SizedBox(height: 8),
+            Text(
+                "Moneda: $moneda",
+                style: const TextStyle(fontSize: 18)
+            ),
+            const SizedBox(height: 32),
+            ElevatedButton(
+              onPressed: () async {
+                String resultado = await procesarPago(monto, moneda);
+
+                if(context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text(resultado))
+                  );
+                }
+              },
+              child: const Text("Procesar Pago"),
+            ),
+          ],
         ),
       ),
     );
